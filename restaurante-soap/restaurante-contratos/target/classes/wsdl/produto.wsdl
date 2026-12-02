@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://restaurante.com.br/soap/v1"
+             targetNamespace="http://restaurante.com.br/soap/v1"
+             name="ProdutoService">
+    <types>
+        <xs:schema>
+            <xs:import namespace="http://restaurante.com.br/soap/v1" schemaLocation="restaurante.xsd"/>
+        </xs:schema>
+    </types>
+    <message name="RestauranteFault"><part name="fault" element="tns:RestauranteFault"/></message>
+    <message name="CriarProdutoRequest"><part name="parameters" element="tns:CriarProdutoRequest"/></message>
+    <message name="CriarProdutoResponse"><part name="parameters" element="tns:CriarProdutoResponse"/></message>
+    <message name="ConsultarProdutoRequest"><part name="parameters" element="tns:ConsultarProdutoRequest"/></message>
+    <message name="ConsultarProdutoResponse"><part name="parameters" element="tns:ConsultarProdutoResponse"/></message>
+    <message name="ListarProdutosRequest"><part name="parameters" element="tns:ListarProdutosRequest"/></message>
+    <message name="ListarProdutosResponse"><part name="parameters" element="tns:ListarProdutosResponse"/></message>
+    <message name="AtualizarProdutoRequest"><part name="parameters" element="tns:AtualizarProdutoRequest"/></message>
+    <message name="AtualizarProdutoResponse"><part name="parameters" element="tns:AtualizarProdutoResponse"/></message>
+    <message name="ExcluirProdutoRequest"><part name="parameters" element="tns:ExcluirProdutoRequest"/></message>
+    <message name="ExcluirProdutoResponse"><part name="parameters" element="tns:ExcluirProdutoResponse"/></message>
+    <portType name="ProdutoServicePort">
+        <operation name="criarProduto">
+            <input message="tns:CriarProdutoRequest"/>
+            <output message="tns:CriarProdutoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="consultarProduto">
+            <input message="tns:ConsultarProdutoRequest"/>
+            <output message="tns:ConsultarProdutoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="listarProdutos">
+            <input message="tns:ListarProdutosRequest"/>
+            <output message="tns:ListarProdutosResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="atualizarProduto">
+            <input message="tns:AtualizarProdutoRequest"/>
+            <output message="tns:AtualizarProdutoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="excluirProduto">
+            <input message="tns:ExcluirProdutoRequest"/>
+            <output message="tns:ExcluirProdutoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+    </portType>
+    <binding name="ProdutoServiceBinding" type="tns:ProdutoServicePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="criarProduto">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/criarProduto"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="consultarProduto">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/consultarProduto"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="listarProdutos">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/listarProdutos"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="atualizarProduto">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/atualizarProduto"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="excluirProduto">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/excluirProduto"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+    </binding>
+    <service name="ProdutoService">
+        <port name="ProdutoServicePort" binding="tns:ProdutoServiceBinding">
+            <soap:address location="http://localhost:8080/restaurante-servidor/soap/produtos"/>
+        </port>
+    </service>
+</definitions>

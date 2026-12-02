@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://restaurante.com.br/soap/v1"
+           xmlns:tns="http://restaurante.com.br/soap/v1"
+           elementFormDefault="qualified">
+
+    <!-- Falha padrao SOAP -->
+    <xs:element name="RestauranteFault" type="tns:RestauranteFaultType"/>
+    <xs:complexType name="RestauranteFaultType">
+        <xs:sequence>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="mensagem" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- DTOs -->
+    <xs:complexType name="MesaDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="numero" type="xs:int"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CategoriaDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ProdutoDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="categoriaId" type="xs:long"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="descricao" type="xs:string"/>
+            <xs:element name="imagemPath" type="xs:string"/>
+            <xs:element name="preco" type="xs:string"/>
+            <xs:element name="porcao" type="xs:string"/>
+            <xs:element name="disponivel" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ItemPedidoDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="produtoId" type="xs:long"/>
+            <xs:element name="nomeProduto" type="xs:string"/>
+            <xs:element name="precoUnitario" type="xs:string"/>
+            <xs:element name="quantidade" type="xs:int"/>
+            <xs:element name="subtotal" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PedidoDto">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="mesaId" type="xs:long"/>
+            <xs:element name="status" type="xs:string"/>
+            <xs:element name="abertoEm" type="xs:string"/>
+            <xs:element name="fechadoEm" type="xs:string" minOccurs="0"/>
+            <xs:element name="total" type="xs:string"/>
+            <xs:element name="itens" type="tns:ItemPedidoDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Mensagens Mesa -->
+    <xs:element name="CriarMesaRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="numero" type="xs:int"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="CriarMesaResponse">
+        <xs:complexType><xs:sequence><xs:element name="mesa" type="tns:MesaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarMesaRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ConsultarMesaResponse">
+        <xs:complexType><xs:sequence><xs:element name="mesa" type="tns:MesaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarMesasRequest"><xs:complexType/></xs:element>
+    <xs:element name="ListarMesasResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="mesas" type="tns:MesaDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarMesaRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="numero" type="xs:int"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AtualizarMesaResponse">
+        <xs:complexType><xs:sequence><xs:element name="mesa" type="tns:MesaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ExcluirMesaRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ExcluirMesaResponse">
+        <xs:complexType><xs:sequence><xs:element name="excluida" type="xs:boolean"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <!-- Mensagens Categoria -->
+    <xs:element name="CriarCategoriaRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="CriarCategoriaResponse">
+        <xs:complexType><xs:sequence><xs:element name="categoria" type="tns:CategoriaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarCategoriaRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ConsultarCategoriaResponse">
+        <xs:complexType><xs:sequence><xs:element name="categoria" type="tns:CategoriaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarCategoriasRequest"><xs:complexType/></xs:element>
+    <xs:element name="ListarCategoriasResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="categorias" type="tns:CategoriaDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarCategoriaRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="ativa" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AtualizarCategoriaResponse">
+        <xs:complexType><xs:sequence><xs:element name="categoria" type="tns:CategoriaDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ExcluirCategoriaRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ExcluirCategoriaResponse">
+        <xs:complexType><xs:sequence><xs:element name="excluida" type="xs:boolean"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <!-- Mensagens Produto -->
+    <xs:element name="CriarProdutoRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="categoriaId" type="xs:long"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="descricao" type="xs:string"/>
+            <xs:element name="imagemPath" type="xs:string"/>
+            <xs:element name="preco" type="xs:string"/>
+            <xs:element name="porcao" type="xs:string"/>
+            <xs:element name="disponivel" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="CriarProdutoResponse">
+        <xs:complexType><xs:sequence><xs:element name="produto" type="tns:ProdutoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarProdutoRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ConsultarProdutoResponse">
+        <xs:complexType><xs:sequence><xs:element name="produto" type="tns:ProdutoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarProdutosRequest"><xs:complexType/></xs:element>
+    <xs:element name="ListarProdutosResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="produtos" type="tns:ProdutoDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarProdutoRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="categoriaId" type="xs:long"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="descricao" type="xs:string"/>
+            <xs:element name="imagemPath" type="xs:string"/>
+            <xs:element name="preco" type="xs:string"/>
+            <xs:element name="porcao" type="xs:string"/>
+            <xs:element name="disponivel" type="xs:boolean"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AtualizarProdutoResponse">
+        <xs:complexType><xs:sequence><xs:element name="produto" type="tns:ProdutoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ExcluirProdutoRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ExcluirProdutoResponse">
+        <xs:complexType><xs:sequence><xs:element name="excluido" type="xs:boolean"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <!-- Mensagens Pedido -->
+    <xs:element name="AbrirPedidoRequest">
+        <xs:complexType><xs:sequence><xs:element name="mesaId" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AbrirPedidoResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarPedidoRequest">
+        <xs:complexType><xs:sequence><xs:element name="id" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ConsultarPedidoResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarPedidosRequest"><xs:complexType/></xs:element>
+    <xs:element name="ListarPedidosResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="pedidos" type="tns:PedidoDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarPedidosPorMesaRequest">
+        <xs:complexType><xs:sequence><xs:element name="mesaId" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="ListarPedidosPorMesaResponse">
+        <xs:complexType><xs:sequence>
+            <xs:element name="pedidos" type="tns:PedidoDto" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="AdicionarItemRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="pedidoId" type="xs:long"/>
+            <xs:element name="produtoId" type="xs:long"/>
+            <xs:element name="quantidade" type="xs:int"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AdicionarItemResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarQuantidadeItemRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="pedidoId" type="xs:long"/>
+            <xs:element name="itemId" type="xs:long"/>
+            <xs:element name="novaQuantidade" type="xs:int"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="AtualizarQuantidadeItemResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="RemoverItemRequest">
+        <xs:complexType><xs:sequence>
+            <xs:element name="pedidoId" type="xs:long"/>
+            <xs:element name="itemId" type="xs:long"/>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="RemoverItemResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="FecharPedidoRequest">
+        <xs:complexType><xs:sequence><xs:element name="pedidoId" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="FecharPedidoResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+
+    <xs:element name="CancelarPedidoRequest">
+        <xs:complexType><xs:sequence><xs:element name="pedidoId" type="xs:long"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="CancelarPedidoResponse">
+        <xs:complexType><xs:sequence><xs:element name="pedido" type="tns:PedidoDto"/></xs:sequence></xs:complexType>
+    </xs:element>
+</xs:schema>

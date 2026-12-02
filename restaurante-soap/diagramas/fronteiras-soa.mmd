@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Clientes
+        Admin[Desktop Swing - Tela Administrativa]
+        Garcom[Desktop Swing - Tela do Garcom]
+        Publico[Cardapio Publico / QR Code]
+    end
+
+    subgraph Servidor["Tomcat 10.1 (restaurante-servidor.war)"]
+        Filtro[AutenticacaoFilter HTTP Basic]
+        SOAP[Endpoints SOAP: Mesa, Categoria, Produto, Pedido]
+        BFF[CardapioBffServlet HTTP/JSON]
+        QR[QrCodeServlet PNG]
+    end
+
+    subgraph Nucleo
+        App[restaurante-aplicacao: Regras e Casos de Uso]
+        Dom[restaurante-dominio: Records e Enums]
+        Infra[restaurante-infraestrutura: JDBC + Flyway]
+    end
+
+    DB[(MySQL: restaurante)]
+    Img[servidor-imagens: Node.js]
+
+    Admin -->|SOAP + Basic Auth| Filtro
+    Garcom -->|SOAP + Basic Auth| Filtro
+    Filtro --> SOAP
+    Publico -->|HTTP GET JSON| BFF
+    Publico -->|HTTP GET PNG| QR
+    SOAP --> App
+    BFF --> App
+    App --> Dom
+    App --> Infra
+    Infra --> DB
+    Admin -.->|Upload/URL Imagens| Img
+    Publico -.->|GET Imagens| Img

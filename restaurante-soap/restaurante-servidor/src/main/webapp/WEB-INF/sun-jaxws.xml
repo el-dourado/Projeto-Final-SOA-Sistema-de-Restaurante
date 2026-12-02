@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+    <endpoint name="MesaService"
+              implementation="br.com.restaurante.servidor.MesaEndpoint"
+              url-pattern="/soap/mesas"/>
+    <endpoint name="CategoriaService"
+              implementation="br.com.restaurante.servidor.CategoriaEndpoint"
+              url-pattern="/soap/categorias"/>
+    <endpoint name="ProdutoService"
+              implementation="br.com.restaurante.servidor.ProdutoEndpoint"
+              url-pattern="/soap/produtos"/>
+    <endpoint name="PedidoService"
+              implementation="br.com.restaurante.servidor.PedidoEndpoint"
+              url-pattern="/soap/pedidos"/>
+</endpoints>

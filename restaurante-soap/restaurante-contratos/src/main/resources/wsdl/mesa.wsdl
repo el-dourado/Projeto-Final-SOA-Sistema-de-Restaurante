@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://restaurante.com.br/soap/v1"
+             targetNamespace="http://restaurante.com.br/soap/v1"
+             name="MesaService">
+    <types>
+        <xs:schema>
+            <xs:import namespace="http://restaurante.com.br/soap/v1" schemaLocation="restaurante.xsd"/>
+        </xs:schema>
+    </types>
+    <message name="RestauranteFault"><part name="fault" element="tns:RestauranteFault"/></message>
+    <message name="CriarMesaRequest"><part name="parameters" element="tns:CriarMesaRequest"/></message>
+    <message name="CriarMesaResponse"><part name="parameters" element="tns:CriarMesaResponse"/></message>
+    <message name="ConsultarMesaRequest"><part name="parameters" element="tns:ConsultarMesaRequest"/></message>
+    <message name="ConsultarMesaResponse"><part name="parameters" element="tns:ConsultarMesaResponse"/></message>
+    <message name="ListarMesasRequest"><part name="parameters" element="tns:ListarMesasRequest"/></message>
+    <message name="ListarMesasResponse"><part name="parameters" element="tns:ListarMesasResponse"/></message>
+    <message name="AtualizarMesaRequest"><part name="parameters" element="tns:AtualizarMesaRequest"/></message>
+    <message name="AtualizarMesaResponse"><part name="parameters" element="tns:AtualizarMesaResponse"/></message>
+    <message name="ExcluirMesaRequest"><part name="parameters" element="tns:ExcluirMesaRequest"/></message>
+    <message name="ExcluirMesaResponse"><part name="parameters" element="tns:ExcluirMesaResponse"/></message>
+    <portType name="MesaServicePort">
+        <operation name="criarMesa">
+            <input message="tns:CriarMesaRequest"/>
+            <output message="tns:CriarMesaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="consultarMesa">
+            <input message="tns:ConsultarMesaRequest"/>
+            <output message="tns:ConsultarMesaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="listarMesas">
+            <input message="tns:ListarMesasRequest"/>
+            <output message="tns:ListarMesasResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="atualizarMesa">
+            <input message="tns:AtualizarMesaRequest"/>
+            <output message="tns:AtualizarMesaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="excluirMesa">
+            <input message="tns:ExcluirMesaRequest"/>
+            <output message="tns:ExcluirMesaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+    </portType>
+    <binding name="MesaServiceBinding" type="tns:MesaServicePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="criarMesa">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/criarMesa"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="consultarMesa">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/consultarMesa"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="listarMesas">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/listarMesas"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="atualizarMesa">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/atualizarMesa"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="excluirMesa">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/excluirMesa"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+    </binding>
+    <service name="MesaService">
+        <port name="MesaServicePort" binding="tns:MesaServiceBinding">
+            <soap:address location="http://localhost:8080/restaurante-servidor/soap/mesas"/>
+        </port>
+    </service>
+</definitions>

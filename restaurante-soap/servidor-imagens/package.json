@@ -1,0 +1,9 @@
+{
+  "name": "restaurante-servidor-imagens",
+  "version": "1.0.0",
+  "description": "Servidor local de imagens para os produtos do Restaurante SOA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

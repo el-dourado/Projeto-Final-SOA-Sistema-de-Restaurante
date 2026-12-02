@@ -1,0 +1,9 @@
+br\com\restaurante\aplicacao\AplicacaoRestaurante.class
+br\com\restaurante\aplicacao\RecursoNaoEncontrado.class
+br\com\restaurante\aplicacao\PortaCredenciais.class
+br\com\restaurante\aplicacao\AcessoNegado.class
+br\com\restaurante\aplicacao\ErroValidacao.class
+br\com\restaurante\aplicacao\ErroAplicacao.class
+br\com\restaurante\aplicacao\UsuarioAutenticado.class
+br\com\restaurante\aplicacao\PortaPersistencia.class
+br\com\restaurante\aplicacao\ConflitoNegocio.class

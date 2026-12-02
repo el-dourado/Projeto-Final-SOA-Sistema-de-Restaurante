@@ -1,0 +1,11 @@
+br\com\restaurante\servidor\QrCodeServlet.class
+br\com\restaurante\servidor\AutenticacaoFilter$1.class
+br\com\restaurante\servidor\AutenticacaoFilter.class
+br\com\restaurante\servidor\CategoriaEndpoint.class
+br\com\restaurante\servidor\PedidoEndpoint.class
+br\com\restaurante\servidor\ContextoAplicacao.class
+br\com\restaurante\servidor\MesaEndpoint.class
+br\com\restaurante\servidor\AutorizacaoSoap.class
+br\com\restaurante\servidor\ProdutoEndpoint.class
+br\com\restaurante\servidor\SoapDtos.class
+br\com\restaurante\servidor\CardapioBffServlet.class

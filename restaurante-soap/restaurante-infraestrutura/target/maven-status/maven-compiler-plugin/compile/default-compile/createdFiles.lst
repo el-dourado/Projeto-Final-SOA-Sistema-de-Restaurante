@@ -1,0 +1,4 @@
+br\com\restaurante\infraestrutura\CredenciaisExternas$RegistroCredencial.class
+br\com\restaurante\infraestrutura\Banco.class
+br\com\restaurante\infraestrutura\RepositorioJdbc.class
+br\com\restaurante\infraestrutura\CredenciaisExternas.class

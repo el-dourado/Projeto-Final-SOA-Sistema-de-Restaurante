@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://restaurante.com.br/soap/v1"
+             targetNamespace="http://restaurante.com.br/soap/v1"
+             name="PedidoService">
+    <types>
+        <xs:schema>
+            <xs:import namespace="http://restaurante.com.br/soap/v1" schemaLocation="restaurante.xsd"/>
+        </xs:schema>
+    </types>
+    <message name="RestauranteFault"><part name="fault" element="tns:RestauranteFault"/></message>
+    <message name="AbrirPedidoRequest"><part name="parameters" element="tns:AbrirPedidoRequest"/></message>
+    <message name="AbrirPedidoResponse"><part name="parameters" element="tns:AbrirPedidoResponse"/></message>
+    <message name="ConsultarPedidoRequest"><part name="parameters" element="tns:ConsultarPedidoRequest"/></message>
+    <message name="ConsultarPedidoResponse"><part name="parameters" element="tns:ConsultarPedidoResponse"/></message>
+    <message name="ListarPedidosRequest"><part name="parameters" element="tns:ListarPedidosRequest"/></message>
+    <message name="ListarPedidosResponse"><part name="parameters" element="tns:ListarPedidosResponse"/></message>
+    <message name="ListarPedidosPorMesaRequest"><part name="parameters" element="tns:ListarPedidosPorMesaRequest"/></message>
+    <message name="ListarPedidosPorMesaResponse"><part name="parameters" element="tns:ListarPedidosPorMesaResponse"/></message>
+    <message name="AdicionarItemRequest"><part name="parameters" element="tns:AdicionarItemRequest"/></message>
+    <message name="AdicionarItemResponse"><part name="parameters" element="tns:AdicionarItemResponse"/></message>
+    <message name="AtualizarQuantidadeItemRequest"><part name="parameters" element="tns:AtualizarQuantidadeItemRequest"/></message>
+    <message name="AtualizarQuantidadeItemResponse"><part name="parameters" element="tns:AtualizarQuantidadeItemResponse"/></message>
+    <message name="RemoverItemRequest"><part name="parameters" element="tns:RemoverItemRequest"/></message>
+    <message name="RemoverItemResponse"><part name="parameters" element="tns:RemoverItemResponse"/></message>
+    <message name="FecharPedidoRequest"><part name="parameters" element="tns:FecharPedidoRequest"/></message>
+    <message name="FecharPedidoResponse"><part name="parameters" element="tns:FecharPedidoResponse"/></message>
+    <message name="CancelarPedidoRequest"><part name="parameters" element="tns:CancelarPedidoRequest"/></message>
+    <message name="CancelarPedidoResponse"><part name="parameters" element="tns:CancelarPedidoResponse"/></message>
+    <portType name="PedidoServicePort">
+        <operation name="abrirPedido">
+            <input message="tns:AbrirPedidoRequest"/>
+            <output message="tns:AbrirPedidoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="consultarPedido">
+            <input message="tns:ConsultarPedidoRequest"/>
+            <output message="tns:ConsultarPedidoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="listarPedidos">
+            <input message="tns:ListarPedidosRequest"/>
+            <output message="tns:ListarPedidosResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="listarPedidosPorMesa">
+            <input message="tns:ListarPedidosPorMesaRequest"/>
+            <output message="tns:ListarPedidosPorMesaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="adicionarItem">
+            <input message="tns:AdicionarItemRequest"/>
+            <output message="tns:AdicionarItemResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="atualizarQuantidadeItem">
+            <input message="tns:AtualizarQuantidadeItemRequest"/>
+            <output message="tns:AtualizarQuantidadeItemResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="removerItem">
+            <input message="tns:RemoverItemRequest"/>
+            <output message="tns:RemoverItemResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="fecharPedido">
+            <input message="tns:FecharPedidoRequest"/>
+            <output message="tns:FecharPedidoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="cancelarPedido">
+            <input message="tns:CancelarPedidoRequest"/>
+            <output message="tns:CancelarPedidoResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+    </portType>
+    <binding name="PedidoServiceBinding" type="tns:PedidoServicePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="abrirPedido">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/abrirPedido"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="consultarPedido">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/consultarPedido"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="listarPedidos">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/listarPedidos"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="listarPedidosPorMesa">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/listarPedidosPorMesa"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="adicionarItem">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/adicionarItem"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="atualizarQuantidadeItem">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/atualizarQuantidadeItem"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="removerItem">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/removerItem"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="fecharPedido">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/fecharPedido"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="cancelarPedido">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/cancelarPedido"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+    </binding>
+    <service name="PedidoService">
+        <port name="PedidoServicePort" binding="tns:PedidoServiceBinding">
+            <soap:address location="http://localhost:8080/restaurante-servidor/soap/pedidos"/>
+        </port>
+    </service>
+</definitions>

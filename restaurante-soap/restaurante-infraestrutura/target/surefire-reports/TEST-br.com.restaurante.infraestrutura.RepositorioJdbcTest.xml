@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="br.com.restaurante.infraestrutura.RepositorioJdbcTest" time="0.692" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura\target\test-classes;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura\target\classes;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-dominio\target\restaurante-dominio-1.0.0-SNAPSHOT.jar;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-aplicacao\target\restaurante-aplicacao-1.0.0-SNAPSHOT.jar;C:\Users\Dourado15\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\Dourado15\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;C:\Users\Dourado15\.m2\repository\org\flywaydb\flyway-core\10.15.0\flyway-core-10.15.0.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.15.2\jackson-dataformat-toml-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.2\jackson-databind-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.2\jackson-annotations-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.2\jackson-core-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\Dourado15\.m2\repository\org\flywaydb\flyway-mysql\10.15.0\flyway-mysql-10.15.0.jar;C:\Users\Dourado15\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Dourado15\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\Dourado15\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="America/Sao_Paulo"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="user.country" value="BR"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Users\Dourado15\.jdks\temurin-17.0.21.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\Dourado15\AppData\Local\Temp\surefire15890154916863685457\surefirebooter-20261201225120030_6.jar C:\Users\Dourado15\AppData\Local\Temp\surefire15890154916863685457 2026-12-01T22-51-10_805-jvmRun1 surefire-20261201225120030_4tmp surefire_1-20261201225120030_5tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura\target\test-classes;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura\target\classes;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-dominio\target\restaurante-dominio-1.0.0-SNAPSHOT.jar;C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-aplicacao\target\restaurante-aplicacao-1.0.0-SNAPSHOT.jar;C:\Users\Dourado15\.m2\repository\com\mysql\mysql-connector-j\8.4.0\mysql-connector-j-8.4.0.jar;C:\Users\Dourado15\.m2\repository\com\google\protobuf\protobuf-java\3.25.1\protobuf-java-3.25.1.jar;C:\Users\Dourado15\.m2\repository\org\flywaydb\flyway-core\10.15.0\flyway-core-10.15.0.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-toml\2.15.2\jackson-dataformat-toml-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.15.2\jackson-databind-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.15.2\jackson-annotations-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.15.2\jackson-core-2.15.2.jar;C:\Users\Dourado15\.m2\repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\Users\Dourado15\.m2\repository\org\flywaydb\flyway-mysql\10.15.0\flyway-mysql-10.15.0.jar;C:\Users\Dourado15\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Dourado15\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\Dourado15\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\Dourado15\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Dourado15"/>
+    <property name="user.language" value="pt"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Users\Dourado15\.jdks\temurin-17.0.21.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Dourado15\AppData\Local\Temp\surefire15890154916863685457\surefirebooter-20261201225120030_6.jar"/>
+    <property name="user.script" value=""/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2"/>
+    <property name="user.name" value="Dourado15"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.21.1+2"/>
+    <property name="maven.ext.class.path" value="C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.2.2\plugins\maven\lib\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\Dourado15\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\DOURAD~1\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2025.2.2"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="C:\Users\Dourado15\Downloads\aulasoa_projeto_completo\restaurante-soap\restaurante-infraestrutura"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\Dourado15\.jdks\temurin-17.0.21.1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Microsoft MPI\Bin\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\composer;C:\;C:\Users\Dourado15\.local\bin;C:\Users\Dourado15\AppData\Local\Microsoft\WindowsApps;C:\Users\Dourado15\AppData\Local\Programs\Microsoft VS Code\bin;C:\xampp\php;C:\Users\Dourado15\AppData\Roaming\Composer\vendor\bin;C:\Users\Dourado15\AppData\Local\Python\bin;C:\Users\Dourado15\AppData\Local\Programs\DockerDesktop\resources\bin;C:\Users\Dourado15\AppData\Roaming\npm;C:\Users\Dourado15\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin;C:\Users\Dourado15\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.1-essentials_build\bin;C:\Users\Dourado15\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Dourado15\AppData\Roaming\npm;C:\dev\flutter\bin;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.21.1+2"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\Dourado15\.m2\repository"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="devePersistirFluxoCompletoNoBancoViaFlywayEJdbc" classname="br.com.restaurante.infraestrutura.RepositorioJdbcTest" time="0.675">
+    <system-err><![CDATA[dez. 01, 2026 10:51:21 PM org.flywaydb.core.FlywayExecutor execute
+INFORMAÇÕES: Database: jdbc:h2:mem:restaurante_b942ff60d3d8432fb4454811715c86c7 (H2 2.2)
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory allAppliedMigrations
+INFORMAÇÕES: Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.command.DbValidate validate
+INFORMAÇÕES: Successfully validated 1 migration (execution time 00:00.022s)
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory create
+INFORMAÇÕES: Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFORMAÇÕES: Current version of schema "PUBLIC": << Empty Schema >>
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFORMAÇÕES: Migrating schema "PUBLIC" to version "1 - esquema inicial"
+dez. 01, 2026 10:51:21 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFORMAÇÕES: Successfully applied 1 migration to schema "PUBLIC", now at version v1 (execution time 00:00.018s)
+]]></system-err>
+  </testcase>
+</testsuite>

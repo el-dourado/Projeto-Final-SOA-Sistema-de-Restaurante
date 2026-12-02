@@ -1,0 +1,7 @@
+br\com\restaurante\dominio\Categoria.class
+br\com\restaurante\dominio\Pedido.class
+br\com\restaurante\dominio\Mesa.class
+br\com\restaurante\dominio\Produto.class
+br\com\restaurante\dominio\ItemPedido.class
+br\com\restaurante\dominio\StatusPedido.class
+br\com\restaurante\dominio\PapelUsuario.class

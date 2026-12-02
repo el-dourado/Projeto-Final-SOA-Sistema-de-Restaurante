@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-aplicacao/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-aplicacao/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-contratos/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-contratos/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-desktop/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-desktop/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-dominio/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-dominio/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-infraestrutura/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-infraestrutura/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-servidor/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/restaurante-servidor/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/restaurante-soap/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

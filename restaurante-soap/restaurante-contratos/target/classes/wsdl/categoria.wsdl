@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://restaurante.com.br/soap/v1"
+             targetNamespace="http://restaurante.com.br/soap/v1"
+             name="CategoriaService">
+    <types>
+        <xs:schema>
+            <xs:import namespace="http://restaurante.com.br/soap/v1" schemaLocation="restaurante.xsd"/>
+        </xs:schema>
+    </types>
+    <message name="RestauranteFault"><part name="fault" element="tns:RestauranteFault"/></message>
+    <message name="CriarCategoriaRequest"><part name="parameters" element="tns:CriarCategoriaRequest"/></message>
+    <message name="CriarCategoriaResponse"><part name="parameters" element="tns:CriarCategoriaResponse"/></message>
+    <message name="ConsultarCategoriaRequest"><part name="parameters" element="tns:ConsultarCategoriaRequest"/></message>
+    <message name="ConsultarCategoriaResponse"><part name="parameters" element="tns:ConsultarCategoriaResponse"/></message>
+    <message name="ListarCategoriasRequest"><part name="parameters" element="tns:ListarCategoriasRequest"/></message>
+    <message name="ListarCategoriasResponse"><part name="parameters" element="tns:ListarCategoriasResponse"/></message>
+    <message name="AtualizarCategoriaRequest"><part name="parameters" element="tns:AtualizarCategoriaRequest"/></message>
+    <message name="AtualizarCategoriaResponse"><part name="parameters" element="tns:AtualizarCategoriaResponse"/></message>
+    <message name="ExcluirCategoriaRequest"><part name="parameters" element="tns:ExcluirCategoriaRequest"/></message>
+    <message name="ExcluirCategoriaResponse"><part name="parameters" element="tns:ExcluirCategoriaResponse"/></message>
+    <portType name="CategoriaServicePort">
+        <operation name="criarCategoria">
+            <input message="tns:CriarCategoriaRequest"/>
+            <output message="tns:CriarCategoriaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="consultarCategoria">
+            <input message="tns:ConsultarCategoriaRequest"/>
+            <output message="tns:ConsultarCategoriaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="listarCategorias">
+            <input message="tns:ListarCategoriasRequest"/>
+            <output message="tns:ListarCategoriasResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="atualizarCategoria">
+            <input message="tns:AtualizarCategoriaRequest"/>
+            <output message="tns:AtualizarCategoriaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+        <operation name="excluirCategoria">
+            <input message="tns:ExcluirCategoriaRequest"/>
+            <output message="tns:ExcluirCategoriaResponse"/>
+            <fault name="RestauranteFault" message="tns:RestauranteFault"/>
+        </operation>
+    </portType>
+    <binding name="CategoriaServiceBinding" type="tns:CategoriaServicePort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="criarCategoria">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/criarCategoria"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="consultarCategoria">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/consultarCategoria"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="listarCategorias">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/listarCategorias"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="atualizarCategoria">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/atualizarCategoria"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+        <operation name="excluirCategoria">
+            <soap:operation soapAction="http://restaurante.com.br/soap/v1/excluirCategoria"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+            <fault name="RestauranteFault"><soap:fault name="RestauranteFault" use="literal"/></fault>
+        </operation>
+    </binding>
+    <service name="CategoriaService">
+        <port name="CategoriaServicePort" binding="tns:CategoriaServiceBinding">
+            <soap:address location="http://localhost:8080/restaurante-servidor/soap/categorias"/>
+        </port>
+    </service>
+</definitions>

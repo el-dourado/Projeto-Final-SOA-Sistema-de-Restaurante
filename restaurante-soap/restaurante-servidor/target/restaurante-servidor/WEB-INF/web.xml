@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Restaurante SOA Servidor</display-name>
+
+    <listener>
+        <listener-class>br.com.restaurante.servidor.ContextoAplicacao</listener-class>
+    </listener>
+    <listener>
+        <listener-class>com.sun.xml.ws.transport.http.servlet.WSServletContextListener</listener-class>
+    </listener>
+
+    <filter>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <filter-class>br.com.restaurante.servidor.AutenticacaoFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <url-pattern>/soap/*</url-pattern>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>JAXWSServlet</servlet-name>
+        <servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>JAXWSServlet</servlet-name>
+        <url-pattern>/soap/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>QrCodeServlet</servlet-name>
+        <servlet-class>br.com.restaurante.servidor.QrCodeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>QrCodeServlet</servlet-name>
+        <url-pattern>/qr</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CardapioBffServlet</servlet-name>
+        <servlet-class>br.com.restaurante.servidor.CardapioBffServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CardapioBffServlet</servlet-name>
+        <url-pattern>/api/cardapio</url-pattern>
+    </servlet-mapping>
+</web-app>
